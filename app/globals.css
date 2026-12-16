@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #04070F;
+  --foreground: #D3E4F5;
 }
 
 @theme inline {
@@ -10,17 +10,143 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-display), var(--font-geist-sans), sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #04070F;
+    --foreground: #D3E4F5;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  overflow: hidden;
+  height: 100%;
+}
+
+/* Default: mint corner brackets + center dot */
+html,
+body,
+body * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none' stroke='%235CF2C8' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M4 11V4h7M21 4h7v7M28 21v7h-7M11 28H4v-7'/%3E%3Ccircle cx='16' cy='16' r='1.5' fill='%235CF2C8' stroke='none'/%3E%3C/svg%3E")
+      16 16,
+    auto;
+}
+
+/* Hover on clickable: violet brackets, tighter, brighter center */
+a,
+button,
+[role="button"],
+input,
+select,
+textarea {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none' stroke='%23A78BFA' stroke-width='2.5' stroke-linecap='square'%3E%3Cpath d='M7 13V7h6M19 7h6v6M25 19v6h-6M13 25H7v-6'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23EAFFF8' stroke='none'/%3E%3C/svg%3E")
+      16 16,
+    pointer;
+}
+
+/* Disabled elements keep normal cursor */
+[disabled],
+[aria-disabled="true"] {
+  cursor: not-allowed !important;
+}
+
+/* ---------- Hide scrollbars ---------- */
+html,
+body,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.project-track {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* legacy Edge / IE */
+}
+.project-track::-webkit-scrollbar {
+  display: none;              /* Chrome, Safari, new Edge */
+  width: 0;
+  height: 0;
+}
+
+/* =====================================================================
+   "Midnight Neon" style 
+   ===================================================================== */
+
+/* Display type: bold geometric grotesk instead of the old light serif */
+.font-serif { letter-spacing: -0.03em; }
+.font-serif.font-normal { font-weight: 700; }
+h1.font-serif, h2.font-serif { text-wrap: balance; }
+
+/* Accent words inside headings get a neon gradient */
+h1 > span[class*="5CF2C8"],
+h2 > span[class*="5CF2C8"] {
+  background-image: linear-gradient(90deg, #5CF2C8 0%, #7DD3FC 55%, #A78BFA 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Section backdrop: blueprint grid + soft neon aurora (sits above the base
+   gradients, below all content which is z-10 and up) */
+section[id]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 45% 40% at 88% 12%, rgba(167, 139, 250, 0.20), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 6% 96%, rgba(92, 242, 200, 0.16), transparent 70%),
+    linear-gradient(rgba(92, 242, 200, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(92, 242, 200, 0.055) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 35%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: radial-gradient(ellipse at 50% 45%, #000 35%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+/* HUD panels: bracket corners on cards */
+.hud { position: relative; }
+.hud::before,
+.hud::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border: 2px solid #5CF2C8;
+  transition: width .3s ease, height .3s ease, border-color .3s ease;
+}
+.hud::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
+.hud::after { bottom: -2px; right: -2px; border-left: 0; border-top: 0; border-color: #A78BFA; }
+.hud:hover::before, .hud:hover::after { width: 26px; height: 26px; }
+
+/* Segmented LED-style skill meters */
+.skill-fill {
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 9px);
+  mask-image: repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 9px);
+}
+
+/* Text selection */
+::selection { background: #5CF2C8; color: #02040A; }
+
+/* Keyboard focus ring */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid #A78BFA;
+  outline-offset: 3px;
 }
