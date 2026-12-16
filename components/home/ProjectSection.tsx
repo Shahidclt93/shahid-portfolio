@@ -98,6 +98,7 @@ const DEFAULT_PROJECTS: Project[] = [
       'Background job processing with BullMQ & Redis',
     ],
     liveUrl: 'https://repurpose-studio-zeta.vercel.app/',
+    repoUrl: 'https://github.com/Shahidclt93/repurposeStudio',
     accent: '#A78BFA',
     metric: { value: 'AI+', label: 'CONTENT AUTOMATION' },
   },
@@ -129,6 +130,7 @@ const DEFAULT_PROJECTS: Project[] = [
       'Structured candidate tracking & coordination',
     ],
     liveUrl: 'https://micro-ats-nine.vercel.app',
+    repoUrl: 'https://github.com/Shahidclt93/micro-ats',
     accent: '#7DD3FC',
     metric: { value: 'ATS', label: 'RECRUITMENT WORKFLOW' },
   },
@@ -159,6 +161,7 @@ const DEFAULT_PROJECTS: Project[] = [
       'Serverless PostgreSQL with Neon & Drizzle ORM',
     ],
     liveUrl: 'https://spendwise-expense-tracker-woad.vercel.app/',
+    repoUrl: 'https://github.com/Shahidclt93/spendwise-expense-tracker',
     accent: '#FBBF24',
     metric: { value: '360°', label: 'FINANCIAL OVERVIEW' },
   },
@@ -189,6 +192,7 @@ const DEFAULT_PROJECTS: Project[] = [
       'Dynamic profile management & CRUD operations',
       'Validated forms with Formik & Yup',
     ],
+    repoUrl: 'https://github.com/Shahidclt93/schoolmanagementsystem',
     accent: '#86EFAC',
     metric: { value: '4', label: 'MANAGEMENT ROLES' },
   },
@@ -218,6 +222,7 @@ const DEFAULT_PROJECTS: Project[] = [
       'Cloudinary-powered media management',
     ],
     liveUrl: 'https://careercraft-frontend.onrender.com/',
+    repoUrl: 'https://github.com/Shahidclt93/CareerCraft-JobPortal',
     accent: '#F9A8D4',
     metric: { value: '360°', label: 'HIRING MANAGEMENT' },
   },
@@ -245,6 +250,21 @@ const itemVariants: Variants = {
 };
 
 const formatIndex = (num: number): string => String(num).padStart(2, '0');
+
+/* ---------- GitHub icon ---------- */
+
+const GithubIcon: React.FC<{ className?: string }> = ({ className }) => (
+  <svg
+    viewBox="0 0 24 24"
+    width="11"
+    height="11"
+    fill="currentColor"
+    aria-hidden="true"
+    className={className}
+  >
+    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+  </svg>
+);
 
 /* ---------- Flip Card ---------- */
 
@@ -406,28 +426,47 @@ const FlipCard: React.FC<{ project: Project; index: number }> = ({
             </div>
 
             <div className="relative z-10 flex items-center justify-between gap-2">
-              {project.liveUrl ? (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className="group/btn inline-flex items-center gap-1.5 rounded-none border px-3 py-1.5 text-[8.5px] font-semibold uppercase tracking-[0.2em] text-[#EAFFF8] transition-colors duration-300"
-                  style={{
-                    borderColor: `${project.accent}66`,
-                    background: `${project.accent}12`,
-                  }}
-                >
-                  VIEW LIVE
-                  <span className="inline-block transition-transform duration-300 group-hover/btn:translate-x-0.5">
-                    &rarr;
+              <div className="flex flex-wrap items-center gap-1.5">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="group/btn inline-flex items-center gap-1.5 rounded-none border px-3 py-1.5 text-[8.5px] font-semibold uppercase tracking-[0.2em] text-[#EAFFF8] transition-colors duration-300"
+                    style={{
+                      borderColor: `${project.accent}66`,
+                      background: `${project.accent}12`,
+                    }}
+                  >
+                    VIEW LIVE
+                    <span className="inline-block transition-transform duration-300 group-hover/btn:translate-x-0.5">
+                      &rarr;
+                    </span>
+                  </a>
+                )}
+
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.title} source code on GitHub`}
+                    onClick={(e) => e.stopPropagation()}
+                    className="group/btn inline-flex items-center gap-1.5 rounded-none border px-3 py-1.5 text-[8.5px] font-semibold uppercase tracking-[0.2em] text-[#D3E4F5]/85 transition-colors duration-300 hover:text-[#EAFFF8]"
+                    style={{ borderColor: `${project.accent}44` }}
+                  >
+                    <GithubIcon />
+                    GITHUB
+                  </a>
+                )}
+
+                {!project.liveUrl && !project.repoUrl && (
+                  <span className="text-[8px] font-semibold uppercase tracking-[0.2em] text-[#D3E4F5]/35">
+                    INTERNAL TOOL
                   </span>
-                </a>
-              ) : (
-                <span className="text-[8px] font-semibold uppercase tracking-[0.2em] text-[#D3E4F5]/35">
-                  INTERNAL TOOL
-                </span>
-              )}
+                )}
+              </div>
 
               <span className="text-[8px] font-semibold uppercase tracking-[0.2em] text-[#D3E4F5]/40">
                 ⟲ BACK
@@ -742,7 +781,7 @@ export const ProjectSection: React.FC<ProjectSectionProps> = ({
               type="button"
               onClick={() => goToSlide(currentIndex - 1)}
               aria-label="Previous project"
-              className="group inline-flex cursor-pointer items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.24em] text-[#D3E4F5]/70 transition-colors hover:text-[#EAFFF8] sm:text-[10px]"
+              className="group inline-flex py-3 pr-6 cursor-pointer items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.24em] text-[#D3E4F5]/70 transition-colors hover:text-[#EAFFF8] sm:text-[10px]"
             >
               <span className="inline-block transition-transform duration-300 group-hover:-translate-x-1">
                 &larr;
@@ -772,7 +811,7 @@ export const ProjectSection: React.FC<ProjectSectionProps> = ({
               type="button"
               onClick={() => goToSlide(currentIndex + 1)}
               aria-label="Next project"
-              className="group inline-flex cursor-pointer items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.24em] text-[#D3E4F5]/70 transition-colors hover:text-[#EAFFF8] sm:text-[10px]"
+              className="group inline-flex py-3 pl-6 cursor-pointer items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.24em] text-[#D3E4F5]/70 transition-colors hover:text-[#EAFFF8] sm:text-[10px]"
             >
               NEXT
               <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">

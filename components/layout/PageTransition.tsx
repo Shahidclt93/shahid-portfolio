@@ -13,7 +13,7 @@ export const PageTransition: React.FC<{ children: React.ReactNode }> = ({
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative h-[100svh] w-full overflow-hidden">
+      <div className="relative h-[100svh] w-full overflow-">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={pathname}
@@ -31,4 +31,4 @@ export const PageTransition: React.FC<{ children: React.ReactNode }> = ({
   );
 };
 
-export default PageTransition;
+export default PageTransition;

@@ -419,13 +419,13 @@ export const SkillSection: React.FC<SkillSectionProps> = ({
 
         {/* Footer Controls — Prev / Stepper / Next */}
         <div className="relative z-20 mx-auto w-full max-w-7xl shrink-0 px-5 pb-4 sm:px-10 sm:pb-6 lg:px-16 lg:pb-8">
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center justify-between gap-4 mt-8">
             {/* Prev */}
             <button
               type="button"
               onClick={() => goToSlide(activeIndex - 1, -1)}
               aria-label="Previous skill category"
-              className="group inline-flex items-center gap-2 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D3E4F5]/70 hover:text-[#EAFFF8] transition-colors cursor-pointer"
+              className="group inline-flex items-center py-3 pr-6 gap-2 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D3E4F5]/70 hover:text-[#EAFFF8] transition-colors cursor-pointer"
             >
               <span className="inline-block transition-transform duration-300 group-hover:-translate-x-1">
                 &larr;
@@ -455,7 +455,7 @@ export const SkillSection: React.FC<SkillSectionProps> = ({
               type="button"
               onClick={() => goToSlide(activeIndex + 1, 1)}
               aria-label="Next skill category"
-              className="group inline-flex items-center gap-2 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D3E4F5]/70 hover:text-[#EAFFF8] transition-colors cursor-pointer"
+              className="group inline-flex items-center py-3 pl-6 gap-2 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D3E4F5]/70 hover:text-[#EAFFF8] transition-colors cursor-pointer"
             >
               NEXT
               <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">

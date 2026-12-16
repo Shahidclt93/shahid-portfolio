@@ -438,7 +438,7 @@ export const AboutSection: React.FC = () => {
               type="button"
               onClick={() => goToSlide(activeIndex - 1, -1)}
               aria-label="Previous slide"
-              className="group inline-flex items-center gap-2 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D3E4F5]/70 hover:text-[#EAFFF8] transition-colors cursor-pointer"
+              className="group inline-flex items-center py-3 pr-6 gap-2 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D3E4F5]/70 hover:text-[#EAFFF8] transition-colors cursor-pointer"
             >
               <span className="inline-block transition-transform duration-300 group-hover:-translate-x-1">
                 &larr;
@@ -468,7 +468,7 @@ export const AboutSection: React.FC = () => {
               type="button"
               onClick={() => goToSlide(activeIndex + 1, 1)}
               aria-label="Next slide"
-              className="group inline-flex items-center gap-2 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D3E4F5]/70 hover:text-[#EAFFF8] transition-colors cursor-pointer"
+              className="group inline-flex items-center py-3 pl-6 gap-2 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D3E4F5]/70 hover:text-[#EAFFF8] transition-colors cursor-pointer"
             >
               NEXT
               <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
