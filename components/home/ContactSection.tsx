@@ -47,7 +47,7 @@ const LUXE_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const DEFAULT_EMAIL = "sayedshahid33@gmail.com";
 const DEFAULT_PHONE = "+971 55 842 8929";
 const DEFAULT_LOCATION = "Dubai, UAE";
-const DEFAULT_WHATSAPP = "+971 55 842 8929";
+const DEFAULT_WHATSAPP = "971558428929";
 
 const DEFAULT_SOCIALS: SocialLink[] = [
   {
@@ -59,7 +59,7 @@ const DEFAULT_SOCIALS: SocialLink[] = [
   {
     id: "portfolio",
     label: "Portfolio",
-    href: "https://shahid-portfolio.vercel.app",
+    href: "https://shahid-aydrose-portfolio.vercel.app",
   },
 ];
 
